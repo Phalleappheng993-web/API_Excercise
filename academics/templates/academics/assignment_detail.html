@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card shadow-sm p-4">
+    <h2>{{ assignment.title }}</h2>
+    <p class="text-muted">Subject: {{ assignment.subject.name }} | Max Score: {{ assignment.max_score }}</p>
+    <hr>
+    <p>{{ assignment.description }}</p>
+    <p class="text-danger"><strong>Due:</strong> {{ assignment.due_date }}</p>
+    
+    {% if user.profile.user_type == 'student' %}
+        <hr>
+        <a href="{% url 'assignment-submit' assignment.pk %}" class="btn btn-success">Submit Work</a>
+    {% endif %}
+</div>
+{% endblock content %}

@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% load crispy_forms_tags %}
+{% block content %}
+<div class="row">
+    <div class="col-md-4 text-center">
+        {% if user.profile.photo %}
+            <img src="{{ user.profile.photo.url }}" class="rounded-circle img-thumbnail" style="width: 150px; height: 150px; object-fit: cover;">
+        {% endif %}
+        <h3>{{ user.username }}</h3>
+        <p class="badge badge-info">{{ user.profile.get_user_type_display }}</p>
+    </div>
+    <div class="col-md-8">
+        <h2>Profile Information</h2>
+        <form method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+            {{ u_form|crispy }}
+            {{ p_form|crispy }}
+            <button class="btn btn-primary" type="submit">Update Profile</button>
+        </form>
+    </div>
+</div>
+{% endblock content %}

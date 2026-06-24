@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% load crispy_forms_tags %}
+{% block content %}
+<div class="card p-4 shadow-sm mx-auto" style="max-width: 500px;">
+    <h2>Login</h2>
+    <form method="POST">
+        {% csrf_token %}
+        {{ form|crispy }}
+        <button class="btn btn-success btn-block" type="submit">Login</button>
+    </form>
+    <div class="border-top pt-3 mt-3">
+        <small class="text-muted">Need An Account? <a href="{% url 'register' %}">Register Now</a></small>
+    </div>
+</div>
+{% endblock content %}

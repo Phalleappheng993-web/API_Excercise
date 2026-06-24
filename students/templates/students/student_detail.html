@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row">
+    <div class="col-md-4">
+        <div class="card shadow-sm p-3 text-center">
+            <h3>{{ student.user.get_full_name }}</h3>
+            <p class="text-muted">ID: {{ student.student_id }}</p>
+        </div>
+    </div>
+    <div class="col-md-8">
+        <div class="card shadow-sm p-4">
+            <h4>Profile Information</h4>
+            <p><strong>Gender:</strong> {{ student.get_gender_display }}</p>
+            <p><strong>Enrollment Date:</strong> {{ student.enrollment_date }}</p>
+            <p><strong>Emergency Contact:</strong> {{ student.emergency_contact }} ({{ student.emergency_phone }})</p>
+            
+            <hr>
+            <div class="d-flex justify-content-between align-items-center">
+                <h4>Documents</h4>
+                <a href="{% url 'add-document' student.pk %}" class="btn btn-sm btn-primary">Add Document</a>
+            </div>
+            <div class="card shadow-sm p-3 text-center">
+    <h3>{{ student.user.get_full_name }}</h3>
+    <p class="text-muted">ID: {{ student.student_id }}</p>
+    
+    <a href="{% url 'generate-transcript-pdf' student.pk %}" class="btn btn-outline-danger btn-block mt-2">
+        📄 Download Transcript (PDF)
+    </a>
+</div>
+            <ul class="list-group mt-2">
+                {% for doc in student.documents.all %}
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                        {{ doc.title }} ({{ doc.get_document_type_display }})
+                        <a href="{{ doc.file.url }}" class="btn btn-sm btn-outline-secondary" target="_blank">Download</a>
+                    </li>
+                {% empty %}
+                    <li class="list-group-item text-muted">No documents uploaded yet.</li>
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+</div>
+{% endblock content %}
